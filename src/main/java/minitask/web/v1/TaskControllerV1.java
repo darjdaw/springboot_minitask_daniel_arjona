@@ -4,6 +4,7 @@ import minitask.domain.SimpleTask;
 import minitask.web.CreateTaskDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,5 +27,13 @@ public class TaskControllerV1 {
    @GetMapping
    public List<SimpleTask> list() {
       return tasks;
+   }
+
+   @GetMapping("/{id}")
+   public SimpleTask get(@PathVariable Long id) {
+      return tasks.stream()
+            .filter(task -> task.getId().equals(id))
+            .findFirst()
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found"));
    }
 }

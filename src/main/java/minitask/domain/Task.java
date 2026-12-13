@@ -1,4 +1,4 @@
-package com.example.battleship.domain;
+package minitask.domain;
 
 import jakarta.persistence.*;
 
@@ -21,6 +21,10 @@ public class Task {
     public Task(String title) {
         this.title = title;
         this.completed = false;
+    }
+
+    public String getTitle() {
+        return title;
     }
 
     public void setTitle(String title) {
